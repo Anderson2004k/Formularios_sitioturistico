@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro Turístico de Ecuador - POST</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #FFD100;
+      --secondary: #005C29;
+      --accent: #EF3340;
+      --dark: #1A1A1A;
+      --light: #F8F9FA;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                  url('fondo.png');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--light);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    
+    .container {
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 20px;
+      background: rgba(0, 92, 41, 0.8);
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
+    }
+    
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      color: var(--primary);
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+    
+    .subtitle {
+      font-size: 1.2rem;
+      color: var(--light);
+      margin-bottom: 15px;
+    }
+    
+    .ecuador-flag {
+      display: flex;
+      justify-content: center;
+      margin: 15px 0;
+    }
+    
+    .flag-stripe {
+      width: 40px;
+      height: 10px;
+    }
+    
+    .yellow { background-color: var(--primary); }
+    .blue { background-color: #005CBF; }
+    .red { background-color: var(--accent); }
+    
+    form {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--dark);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+      transition: transform 0.3s ease;
+    }
+    
+    form:hover {
+      transform: translateY(-5px);
+    }
+    
+    .form-section {
+      margin-bottom: 25px;
+      padding: 20px;
+      border-radius: 12px;
+      background: rgba(248, 249, 250, 0.7);
+      border-left: 5px solid var(--secondary);
+      transition: all 0.3s ease;
+    }
+    
+    .form-section:hover {
+      background: rgba(248, 249, 250, 0.9);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .section-title {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+      color: var(--secondary);
+      font-size: 1.3rem;
+    }
+    
+    .section-title i {
+      margin-right: 10px;
+      color: var(--accent);
+    }
+    
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+      color: var(--dark);
+    }
+    
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 15px;
+      margin-top: 8px;
+      border-radius: 8px;
+      border: 2px solid #ddd;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(0, 92, 41, 0.2);
+      outline: none;
+    }
+    
+    .radio-group, .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 10px;
+    }
+    
+    .radio-option, .checkbox-option {
+      display: flex;
+      align-items: center;
+      background: white;
+      padding: 10px 15px;
+      border-radius: 8px;
+      border: 2px solid #ddd;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .radio-option:hover, .checkbox-option:hover {
+      border-color: var(--secondary);
+      transform: translateY(-2px);
+    }
+    
+    input[type="radio"], input[type="checkbox"] {
+      width: auto;
+      margin-right: 8px;
+    }
+    
+    .file-input-container {
+      position: relative;
+      overflow: hidden;
+      display: inline-block;
+      width: 100%;
+    }
+    
+    .file-input-container input[type="file"] {
+      position: absolute;
+      left: 0;
+      top: 0;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+    
+    .file-input-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--secondary);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .file-input-button:hover {
+      background: #00451f;
+    }
+    
+    .file-input-button i {
+      margin-right: 8px;
+    }
+    
+    .botones {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 30px;
+    }
+    
+    input[type="submit"], input[type="reset"] {
+      width: auto;
+      padding: 14px 30px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    input[type="submit"] {
+      background: var(--secondary);
+      color: white;
+    }
+    
+    input[type="submit"]:hover {
+      background: #00451f;
+      transform: translateY(-3px);
+      box-shadow: 0 7px 15px rgba(0,0,0,0.2);
+    }
+    
+    input[type="reset"] {
+      background: var(--accent);
+      color: white;
+    }
+    
+    input[type="reset"]:hover {
+      background: #d11a2a;
+      transform: translateY(-3px);
+      box-shadow: 0 7px 15px rgba(0,0,0,0.2);
+    }
+    
+    .btn-icon {
+      margin-right: 8px;
+    }
+    
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      padding: 15px;
+      font-size: 0.9rem;
+      color: var(--light);
+      opacity: 0.8;
+    }
+    
+    .method-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--accent);
+      color: white;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+    
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2rem;
+      }
+      
+      .form-section {
+        padding: 15px;
+      }
+      
+      .botones {
+        flex-direction: column;
+      }
+      
+      input[type="submit"], input[type="reset"] {
+        width: 100%;
+      }
+    }
+    
+    /* Animaciones */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .form-section {
+      animation: fadeIn 0.5s ease forwards;
+    }
+    
+    .form-section:nth-child(1) { animation-delay: 0.1s; }
+    .form-section:nth-child(2) { animation-delay: 0.2s; }
+    .form-section:nth-child(3) { animation-delay: 0.3s; }
+    .form-section:nth-child(4) { animation-delay: 0.4s; }
+    .form-section:nth-child(5) { animation-delay: 0.5s; }
+    .form-section:nth-child(6) { animation-delay: 0.6s; }
+    .form-section:nth-child(7) { animation-delay: 0.7s; }
+    .form-section:nth-child(8) { animation-delay: 0.8s; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="method-badge">MÉTODO POST</div>
+      <h1><i class="fas fa-mountain"></i> Registro de Sitios Turísticos de Ecuador</h1>
+      <p class="subtitle">Comparte la belleza de nuestro país con el mundo</p>
+      <div class="ecuador-flag">
+        <div class="flag-stripe yellow"></div>
+        <div class="flag-stripe blue"></div>
+        <div class="flag-stripe red"></div>
+      </div>
+    </header>
+    
+    <form action="formulario_post.php" method="POST" enctype="multipart/form-data">
+      <div class="form-section">
+        <div class="section-title">
+          <i class="fas fa-map-marker-alt"></i>
+          <h2>Información Básica</h2>
+        </div>
+        
+        <label for="nombre">Nombre del sitio turístico:</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Ejemplo: Baños de Agua Santa" required>
+        
+        <label for="descripcion">Descripción del sitio turístico:</label>
+        <textarea id="descripcion" name="descripcion" rows="4" placeholder="Breve reseña del lugar, su historia y atractivos principales..." required></textarea>
+      </div>
+      
+      <div class="form-section">
+        <div class="section-title">
+          <i class="fas fa-globe-americas"></i>
+          <h2>Ubicación</h2>
+        </div>
+        
+        <label for="provincia">Provincia:</label>
+        <select id="provincia" name="provincia" required>
+          <option value="">Seleccione una provincia</option>
+          <option>Pichincha</option>
+          <option>Cotopaxi</option>
+          <option>Tungurahua</option>
+          <option>Imbabura</option>
+          <option>Loja</option>
+          <option>Azuay</option>
+          <option>Guayas</option>
+          <option>Manabí</option>
+          <option>El Oro</option>
+          <option>Esmeraldas</option>
+        </select>
+      </div>
+      
+      <div class="form-section">
+        <div class="section-title">
+          <i class="fas fa-hiking"></i>
+          <h2>Tipo de Turismo</h2>
+        </div>
+        
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" name="tipo" value="Natural" required>
+            <i class="fas fa-tree"></i> Natural
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="tipo" value="Cultural">
+            <i class="fas fa-landmark"></i> Cultural
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="tipo" value="Aventura">
+            <i class="fas fa-mountain"></i> Aventura
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="tipo" value="Gastronómico">
+            <i class="fas fa-utensils"></i> Gastronómico
+          </label>
+        </div>
+      </div>
+      
+      <div class="form-section">
+        <div class="section-title">
+          <i class="fas fa-concierge-bell"></i>
+          <h2>Servicios Disponibles</h2>
+        </div>
+        
+        <div class="checkbox-group">
+          <label class="checkbox-option">
+            <input type="checkbox" name="servicios[]" value="Guía turística">
+            <i class="fas fa-map-signs"></i> Guía turística
+          </label>
+          <label class="checkbox-option">
+            <input type="checkbox" name="servicios[]" value="Hospedaje">
+            <i class="fas fa-hotel"></i> Hospedaje
+          </label>
+          <label class="checkbox-option">
+            <input type="checkbox" name="servicios[]" value="Alimentación">
+            <i class="fas fa-utensils"></i> Alimentación
+          </label>
+          <label class="checkbox-option">
+            <input type="checkbox" name="servicios[]" value="Transporte">
+            <i class="fas fa-bus"></i> Transporte
+          </label>
+        </div>
+      </div>
+      
+      <div class="form-section">
+        <div class="section-title">
+          <i class="fas fa-camera"></i>
+          <h2>Imagen Representativa</h2>
+        </div>
+        
+        <label for="imagen">Seleccione una imagen del sitio:</label>
+        <div class="file-input-container">
+          <div class="file-input-button">
+            <i class="fas fa-cloud-upload-alt"></i> Seleccionar archivo
+          </div>
+          <input type="file" id="imagen" name="imagen" accept="image/*" required>
+        </div>
+      </div>
+      
+      <div class="form-section">
+        <div class="section-title">
+          <i class="fas fa-envelope"></i>
+          <h2>Información de Contacto</h2>
+        </div>
+        
+        <label for="correo">Correo de contacto:</label>
+        <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required>
+        
+        <label for="fecha">Fecha de registro:</label>
+        <input type="date" id="fecha" name="fecha" required>
+      </div>
+      
+      <div class="botones">
+        <input type="submit" value="Registrar Sitio">
+        <input type="reset" value="Limpiar Formulario">
+      </div>
+    </form>
+    
+    <footer>
+      <p>© 2023 Ministerio de Turismo de Ecuador | Promoviendo los destinos más bellos de nuestro país</p>
+    </footer>
+  </div>
+
+  <script>
+    // Efecto de visualización del nombre del archivo seleccionado
+    document.getElementById('imagen').addEventListener('change', function(e) {
+      const fileName = e.target.files[0] ? e.target.files[0].name : 'Seleccionar archivo';
+      document.querySelector('.file-input-button').innerHTML = `<i class="fas fa-cloud-upload-alt"></i> ${fileName}`;
+    });
+    
+    // Animación de entrada para los elementos del formulario
+    document.addEventListener('DOMContentLoaded', function() {
+      const formSections = document.querySelectorAll('.form-section');
+      formSections.forEach(section => {
+        section.style.opacity = '0';
+      });
+    });
+  </script>
+</body>
+</html>
